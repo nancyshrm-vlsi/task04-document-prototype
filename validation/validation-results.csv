@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input through full pipeline (practice-data.csv),24 rows reach output; 0 flagged; 0 gaps,24 accepted; 24 rows in output; 0 flagged; 0 gaps,PASS,data/working/prototype_output.csv
+T02,"Empty input (header only, synthetic)",Rejected at stage 1 with 'no data rows'; no output file written,rejected at stage 1: no data rows,PASS,data/synthetic/empty_input.csv
+T03,"Out-of-range values (synthetic: value 150, threshold -3)",Lines 2 and 3 flagged; only SYN-0003 accepted,"flagged lines [2, 3]; accepted ['SYN-0003']",PASS,data/synthetic/out_of_range.csv
+T04,"Documentation matches code (fields, range 0..100, 1-hour cadence)",Doc field list = data dictionary = code; doc range and cadence = code constants,fields match: True; range match: True; cadence match: True,PASS,docs/prototype.md
